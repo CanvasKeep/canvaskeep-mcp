@@ -2,6 +2,8 @@
 
 An MCP (Model Context Protocol) server that lets AI tools like Claude Code and Codex generate Excalidraw diagrams and save them directly into your [CanvasKeep](https://canvaskeep.com) workspace.
 
+Setup guide, example prompts and the full tool list: [canvaskeep.com/mcp](https://canvaskeep.com/mcp). Video walkthrough: [Excalidraw MCP tutorial](https://youtu.be/98jHxax9GAc).
+
 [![npm](https://img.shields.io/npm/v/canvaskeep-mcp)](https://www.npmjs.com/package/canvaskeep-mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
