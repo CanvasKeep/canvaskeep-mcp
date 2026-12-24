@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "canvaskeep": {
+      "command": "npx",
+      "args": ["-y", "canvaskeep-mcp@0.6.2"],
+      "env": {
+        "CANVASKEEP_API_KEY": "${user_config.canvaskeep_api_key}",
+        "CANVASKEEP_MASTER_KEY": "${user_config.canvaskeep_master_key}"
+      }
+    }
+  }
+}

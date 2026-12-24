@@ -1,0 +1,14 @@
+{
+  "name": "canvaskeep",
+  "owner": {
+    "name": "CanvasKeep",
+    "url": "https://canvaskeep.com"
+  },
+  "plugins": [
+    {
+      "name": "canvaskeep",
+      "source": "./",
+      "description": "Draw Excalidraw diagrams into your CanvasKeep workspace from Claude"
+    }
+  ]
+}
