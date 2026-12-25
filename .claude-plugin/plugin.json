@@ -1,0 +1,47 @@
+{
+  "name": "canvaskeep",
+  "version": "0.6.3",
+  "description": "Have Claude draw Excalidraw diagrams into your CanvasKeep workspace: architecture, flows and system designs from plain language, auto-laid out, saved in folders with version history.",
+  "author": {
+    "name": "CanvasKeep",
+    "url": "https://canvaskeep.com"
+  },
+  "homepage": "https://canvaskeep.com/mcp",
+  "repository": "https://github.com/CanvasKeep/canvaskeep-mcp",
+  "license": "MIT",
+  "keywords": [
+    "excalidraw",
+    "diagrams",
+    "architecture",
+    "system-design",
+    "whiteboard",
+    "mcp"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://canvaskeep.com/mcp",
+  "supportUrl": "https://github.com/CanvasKeep/canvaskeep-mcp/issues",
+  "privacyPolicyUrl": "https://canvaskeep.com/privacy",
+  "termsOfServiceUrl": "https://canvaskeep.com/terms",
+  "userConfig": {
+    "canvaskeep_api_key": {
+      "type": "string",
+      "title": "CanvasKeep API key",
+      "description": "Create one at canvaskeep.com: profile menu (top right) > API Keys. Starts with ck_.",
+      "sensitive": true,
+      "required": true
+    },
+    "canvaskeep_master_key": {
+      "type": "string",
+      "title": "CanvasKeep master key (optional)",
+      "description": "Only needed to read or edit diagrams you encrypted in the browser. Copy it from canvaskeep.com/dashboard/encryption (Key for the MCP server). It stays on your machine.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "network": {
+    "hosts": [
+      "canvaskeep.com",
+      "registry.npmjs.org"
+    ]
+  }
+}

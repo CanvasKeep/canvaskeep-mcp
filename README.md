@@ -17,7 +17,15 @@ Setup guide, example prompts and the full tool list: [canvaskeep.com/mcp](https:
 
 ### 2. Install and register
 
-**Claude Code:**
+**Claude Code plugin (recommended):** installs the server plus a `draw-diagram` skill, and asks for your API key once (stored in Claude Code's credential store):
+
+```
+/plugin install canvaskeep --marketplace CanvasKeep/canvaskeep-mcp
+```
+
+Then ask: "Draw the architecture of this repo in CanvasKeep."
+
+**Claude Code, server only:**
 
 ```bash
 claude mcp add canvaskeep \

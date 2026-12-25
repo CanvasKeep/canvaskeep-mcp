@@ -1,6 +1,6 @@
 {
   "name": "canvaskeep-mcp",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "MCP server for CanvasKeep - generate Excalidraw diagrams from structured graphs",
   "mcpName": "io.github.CanvasKeep/canvaskeep-mcp",
   "type": "module",

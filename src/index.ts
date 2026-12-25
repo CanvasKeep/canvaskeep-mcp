@@ -7,9 +7,19 @@ import { CanvasKeepClient } from "./client.js";
 
 const DEFAULT_API_URL = "https://canvaskeep.com";
 
-const apiKey = process.env.CANVASKEEP_API_KEY;
-const apiUrl = process.env.CANVASKEEP_API_URL || DEFAULT_API_URL;
-const masterKey = process.env.CANVASKEEP_MASTER_KEY;
+/**
+ * Claude Code passes an unset plugin option through as the literal
+ * "${user_config.name}" text, so treat that (and empty values) as unset.
+ */
+function readEnv(name: string): string | undefined {
+  const value = process.env[name]?.trim();
+  if (!value || /^\$\{[^}]*\}$/.test(value)) return undefined;
+  return value;
+}
+
+const apiKey = readEnv("CANVASKEEP_API_KEY");
+const apiUrl = readEnv("CANVASKEEP_API_URL") || DEFAULT_API_URL;
+const masterKey = readEnv("CANVASKEEP_MASTER_KEY");
 
 if (!apiKey) {
   console.error(
@@ -28,7 +38,7 @@ const client = new CanvasKeepClient(apiUrl, apiKey, masterKey);
 
 const server = new McpServer({
   name: "canvaskeep",
-  version: "0.6.2",
+  version: "0.6.3",
 });
 
 server.tool(
