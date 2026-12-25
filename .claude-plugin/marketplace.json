@@ -4,6 +4,9 @@
     "name": "CanvasKeep",
     "url": "https://canvaskeep.com"
   },
+  "metadata": {
+    "description": "The official CanvasKeep plugin: Claude draws Excalidraw diagrams into your CanvasKeep workspace."
+  },
   "plugins": [
     {
       "name": "canvaskeep",

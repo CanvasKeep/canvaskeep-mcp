@@ -1,6 +1,6 @@
 {
   "name": "canvaskeep",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "Have Claude draw Excalidraw diagrams into your CanvasKeep workspace: architecture, flows and system designs from plain language, auto-laid out, saved in folders with version history.",
   "author": {
     "name": "CanvasKeep",
