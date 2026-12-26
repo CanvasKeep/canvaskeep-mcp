@@ -1,35 +1,51 @@
 # CanvasKeep MCP Server
 
-An MCP (Model Context Protocol) server that lets AI tools like Claude Code and Codex generate Excalidraw diagrams and save them directly into your [CanvasKeep](https://canvaskeep.com) workspace.
+An MCP (Model Context Protocol) server that lets AI tools like Claude, Claude Code and Codex generate Excalidraw diagrams and save them directly into your [CanvasKeep](https://canvaskeep.com) workspace.
 
 Setup guide, example prompts and the full tool list: [canvaskeep.com/mcp](https://canvaskeep.com/mcp). Video walkthrough: [Excalidraw MCP tutorial](https://youtu.be/98jHxax9GAc).
 
 [![npm](https://img.shields.io/npm/v/canvaskeep-mcp)](https://www.npmjs.com/package/canvaskeep-mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-## Setup
+## Most people don't need to install anything
 
-### 1. Get an API key
+CanvasKeep runs a hosted MCP server at `https://canvaskeep.com/api/mcp`. Add that address
+to your AI app, sign in to CanvasKeep when it asks, and click **Allow**. No API key, no npx.
 
-1. Log in to [CanvasKeep](https://canvaskeep.com)
-2. Click your profile menu (top right) and select **API Keys**
-3. Generate a new key and copy it immediately (you won't see it again)
+- **Claude (web and desktop):** Settings, then Connectors, then **Add custom connector**. Paste the address and click Connect.
+- **Claude Code plugin** (adds a `draw-diagram` skill too):
 
-### 2. Install and register
+  ```
+  /plugin install canvaskeep --marketplace CanvasKeep/canvaskeep-mcp
+  ```
 
-**Claude Code plugin (recommended):** installs the server plus a `draw-diagram` skill, and asks for your API key once (stored in Claude Code's credential store):
+  Then run `/mcp`, pick **canvaskeep** and choose **Authenticate**.
+- **Claude Code, server only:** `claude mcp add --transport http canvaskeep https://canvaskeep.com/api/mcp`, then `/mcp` and Authenticate.
+- **Codex:** `codex mcp add canvaskeep --url https://canvaskeep.com/api/mcp`, then `codex mcp login canvaskeep`.
+- **Cursor and others:** `{ "mcpServers": { "canvaskeep": { "url": "https://canvaskeep.com/api/mcp" } } }`
 
-```
-/plugin install canvaskeep --marketplace CanvasKeep/canvaskeep-mcp
-```
+Disconnect an app any time under **Apps & API keys** in CanvasKeep. Full guide: [canvaskeep.com/mcp](https://canvaskeep.com/mcp).
 
-Then ask: "Draw the architecture of this repo in CanvasKeep."
+## When to use this package instead
 
-**Claude Code, server only:**
+Diagrams you draw in the CanvasKeep browser editor are end-to-end encrypted, so the hosted
+server can't read them. This package runs on your own machine with your encryption key, so
+AI can read and edit those diagrams too. Everything else works the same.
+
+### 1. Get your keys
+
+1. Log in to [CanvasKeep](https://canvaskeep.com), open the profile menu (top right) and select **Apps & API keys**.
+2. Generate an API key and copy it immediately (you won't see it again).
+3. For encrypted diagrams, copy the master key from [canvaskeep.com/dashboard/encryption](https://canvaskeep.com/dashboard/encryption) (Key for the MCP server). It stays on your machine.
+
+### 2. Register the local server
+
+**Claude Code:**
 
 ```bash
 claude mcp add canvaskeep \
   -e CANVASKEEP_API_KEY=ck_your_key_here \
+  -e CANVASKEEP_MASTER_KEY=your_master_key \
   -- npx canvaskeep-mcp
 ```
 
@@ -42,7 +58,8 @@ claude mcp add canvaskeep \
       "command": "npx",
       "args": ["canvaskeep-mcp"],
       "env": {
-        "CANVASKEEP_API_KEY": "ck_your_key_here"
+        "CANVASKEEP_API_KEY": "ck_your_key_here",
+        "CANVASKEEP_MASTER_KEY": "your_master_key"
       }
     }
   }
