@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "canvaskeep": {
+      "type": "http",
+      "url": "https://canvaskeep.com/api/mcp"
+    }
+  }
+}
