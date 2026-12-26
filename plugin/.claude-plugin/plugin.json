@@ -1,0 +1,14 @@
+{
+  "name": "canvaskeep",
+  "version": "1.0.0",
+  "description": "Have Claude draw Excalidraw diagrams into your CanvasKeep workspace: architecture, flows and system designs from plain language, auto-laid out, saved in folders with version history.",
+  "author": {
+    "name": "CanvasKeep",
+    "url": "https://canvaskeep.com"
+  },
+  "homepage": "https://canvaskeep.com/mcp",
+  "repository": "https://github.com/CanvasKeep/canvaskeep-mcp",
+  "license": "MIT",
+  "keywords": ["excalidraw", "diagrams", "architecture", "system-design", "whiteboard", "mcp"],
+  "privacyPolicyUrl": "https://canvaskeep.com/privacy"
+}

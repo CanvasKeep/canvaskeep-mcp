@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "canvaskeep",
-      "source": "./",
-      "description": "Draw Excalidraw diagrams into your CanvasKeep workspace from Claude"
+      "source": "./plugin",
+      "description": "Draw Excalidraw diagrams into your CanvasKeep workspace from Claude. Sign in once, nothing to install."
     }
   ]
 }
